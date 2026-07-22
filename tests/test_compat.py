@@ -2,10 +2,16 @@ from __future__ import annotations
 
 import json
 
+import pytest
+from pydantic import ValidationError
+
 from paydunya import Invoice
 from paydunya import InvoiceItem
 from paydunya import Store
 from paydunya.client import TEST_BASE
+from paydunya.models import Actions
+from paydunya.models import Customer
+from paydunya.models import Tax
 
 
 def test_invoice_with_module_level_api(client_test, mock_http):
@@ -85,25 +91,48 @@ def test_store_asdict_in_payload(client_test, mock_http):
     assert payload["store"]["phone_number"] == "336530583"
 
 
-def test_model_dataclasses():
-    from paydunya.models import Actions
-    from paydunya.models import Customer
-    from paydunya.models import InvoiceItem
-    from paydunya.models import Store
-    from paydunya.models import Tax
-
+def test_model_dump():
     item = InvoiceItem(name="X", quantity=1, unit_price="10", total_price="10")
-    assert item.asdict()["quantity"] == "1"
+    assert item.model_dump(exclude_none=True)["quantity"] == 1
 
     customer = Customer(name="John")
-    assert customer.asdict()["name"] == "John"
-    assert "email" not in customer.asdict()
+    assert customer.model_dump(exclude_none=True)["name"] == "John"
+    assert "email" not in customer.model_dump(exclude_none=True)
 
     store = Store(name="Shop")
-    assert store.asdict() == {"name": "Shop"}
+    assert store.model_dump(exclude_none=True) == {"name": "Shop"}
 
     tax = Tax(name="VAT", amount=18)
-    assert tax.asdict()["amount"] == 18
+    assert tax.model_dump(exclude_none=True)["amount"] == 18
 
     actions = Actions()
-    assert actions.asdict() == {}
+    assert actions.model_dump(exclude_none=True) == {}
+
+
+class TestModelValidation:
+    def test_store_name_required(self):
+        with pytest.raises(ValidationError):
+            Store(name="")
+
+    def test_invoice_item_quantity_positive(self):
+        with pytest.raises(ValidationError):
+            InvoiceItem(name="X", quantity=0, unit_price="10", total_price="10")
+
+    def test_invoice_item_negative_quantity(self):
+        with pytest.raises(ValidationError):
+            InvoiceItem(name="X", quantity=-1, unit_price="10", total_price="10")
+
+    def test_customer_invalid_email(self):
+        with pytest.raises(ValidationError):
+            Customer(email="not-an-email")
+
+    def test_tax_negative_amount(self):
+        with pytest.raises(ValidationError):
+            Tax(name="VAT", amount=-1)
+
+    def test_store_empty_optional_fields_excluded(self):
+        store = Store(name="Shop")
+        dumped = store.model_dump(exclude_none=True)
+        assert dumped == {"name": "Shop"}
+        assert "tagline" not in dumped
+        assert "website_url" not in dumped

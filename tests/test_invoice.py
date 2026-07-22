@@ -37,7 +37,7 @@ class TestInvoicePayload:
 
         assert "item_0" in payload["invoice"]["items"]
         assert payload["invoice"]["items"]["item_0"]["name"] == "Product A"
-        assert payload["invoice"]["items"]["item_0"]["quantity"] == "2"
+        assert payload["invoice"]["items"]["item_0"]["quantity"] == 2
 
     def test_multiple_items_sequential_keys(self, client_test, mock_http):
         store = Store(name="Test Shop")

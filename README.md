@@ -13,6 +13,7 @@ Python client library for integrating [PayDunya](https://paydunya.com) payment s
 - **PER** — Payment And Redistribution (DirectPay): transfer funds to other PayDunya accounts
 - **DMP** — Payment Request API: send payment links to customers via SMS or Email
 - **IPN** — Instant Payment Notification hash verification helper
+- Pydantic v2 models with built-in validation (email format, amount bounds, required fields)
 - Fully typed, `httpx`-based transport, Python 3.10+
 
 ## Installation
@@ -114,8 +115,16 @@ if verify_ipn_hash(
     master_key="your-master-key",
     received_hash=request.POST["data"]["hash"],
 ):
-    # data genuinely comes from PayDunya
     status = request.POST["data"]["status"]
+```
+
+## Sandbox Testing
+
+PayDunya provides fictitious customer accounts to test without real money. See the [Sandbox Testing guide in the docs](https://github.com/paydunyadev/paydunya-python-master/blob/main/docs/sandbox.md) or run the interactive example:
+
+```bash
+PAYDUNYA_MASTER_KEY="..." PAYDUNYA_PRIVATE_KEY="..." PAYDUNYA_TOKEN="..." \\
+    python examples/sandbox_e2e.py
 ```
 
 ## API Keys
@@ -134,9 +143,10 @@ The v2.0 API has been redesigned:
 
 - `PaydunyaClient(master_key, private_key, token, mode="test")` replaces the old `paydunya.debug` / `paydunya.api_keys` globals
 - `OPR` has been removed — use the PSR JavaScript flow documented at [developers.paydunya.com](https://developers.paydunya.com/doc/EN/psr_plugins/api_psr)
-- `Invoice.confirm(token)` is now a clear method (not auto-using `self._response`)
-- Items are now keyed `item_0`, `item_1` (docs-compliant, formerly a flat array started from `item_1`)
-- `Invoice.customer` pre-fill is now supported via `set_customer()`
+- `Invoice.confirm(token)` is now a clear method
+- Items are now keyed `item_0`, `item_1` (docs-compliant, formerly a flat array)
+- Pydantic v2 models replace plain dataclasses — input validation (email format, amount bounds, required fields) happens at the SDK boundary
+- `Invoice.customer` pre-fill via `set_customer()`
 
 ## Development
 

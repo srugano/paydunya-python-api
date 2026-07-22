@@ -10,8 +10,12 @@
   in PayDunya's current documentation. Use the JavaScript-based PSR flow
   (documented at https://developers.paydunya.com/doc/EN/psr_plugins/api_psr)
   where your server creates a checkout invoice and returns the token
+- **Pydantic v2** — all models (`Store`, `InvoiceItem`, `Customer`, `Tax`,
+  `Actions`) are now Pydantic `BaseModel` classes with built-in validation
+  (email format via `EmailStr`, amount bounds, positive quantity, required
+  fields). Invalid input raises `ValidationError` at the SDK boundary instead
+  of being sent to the API.
 - Python 3.10+ only (dropped all Python 2 and Python < 3.10 support)
-- `SimpleJSON` fallback removed
 - `httpx` replaces `requests`
 
 ### Added
@@ -22,6 +26,8 @@
   payment page fields
 - **Docs-compliant items format** — items now keyed as `item_0`, `item_1`, ...
   matching the official HTTP/JSON documentation
+- **Sandbox E2E example** — `examples/sandbox_e2e.py` with interactive
+  payment confirmation polling
 - Type hints throughout, `py.typed` marker
 - Pytest-based test suite with httpx mocking (no network required)
 - MkDocs Material documentation in `docs/`

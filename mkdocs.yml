@@ -20,6 +20,7 @@ nav:
   - PER / DirectPay: per.md
   - DMP (Payment Request API): dmp.md
   - IPN Verification: ipn.md
+  - Sandbox Testing: sandbox.md
 
 plugins:
   - search

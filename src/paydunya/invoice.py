@@ -45,7 +45,7 @@ class Invoice:
         self.actions.callback_url = url
 
     def set_customer(self, name: str = "", email: str = "", phone: str = "") -> None:
-        self.customer = Customer(name=name, email=email, phone=phone)
+        self.customer = Customer(name=name or None, email=email or None, phone=phone or None)
 
     def add_item(self, item: InvoiceItem) -> None:
         self.items.append(item)
@@ -73,11 +73,11 @@ class Invoice:
 
         items_dict: dict[str, Any] = {}
         for idx, item in enumerate(self.items):
-            items_dict[f"item_{idx}"] = item.asdict()
+            items_dict[f"item_{idx}"] = item.model_dump(exclude_none=True)
 
         taxes_dict: dict[str, Any] = {}
         for idx, tax in enumerate(self.taxes):
-            taxes_dict[f"tax_{idx}"] = tax.asdict()
+            taxes_dict[f"tax_{idx}"] = tax.model_dump(exclude_none=True)
 
         invoice_data: dict[str, Any] = {
             "total_amount": total,
@@ -91,19 +91,19 @@ class Invoice:
         if self.channels:
             invoice_data["channels"] = self.channels
 
-        customer_data = self.customer.asdict()
+        customer_data = self.customer.model_dump(exclude_none=True)
         if customer_data:
             invoice_data["customer"] = customer_data
 
         payload: dict[str, Any] = {
             "invoice": invoice_data,
-            "store": self.store.asdict(),
+            "store": self.store.model_dump(exclude_none=True),
         }
 
         if self.custom_data:
             payload["custom_data"] = self.custom_data
 
-        actions_data = self.actions.asdict()
+        actions_data = self.actions.model_dump(exclude_none=True)
         if actions_data:
             payload["actions"] = actions_data
 

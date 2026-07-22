@@ -1,7 +1,25 @@
 from __future__ import annotations
 
+from pydantic import BaseModel
+from pydantic import EmailStr
+from pydantic import Field
+from pydantic import model_validator
+
 from paydunya.client import PaydunyaClient
-from paydunya.exceptions import APIError
+
+
+class _DMPRequest(BaseModel):
+    amount: float | int = Field(ge=200, le=3_000_000)
+    recipient_email: EmailStr | None = None
+    recipient_phone: str | None = None
+    support_fees: bool = False
+    send_notification: bool = True
+
+    @model_validator(mode="after")
+    def _check_recipient(self) -> _DMPRequest:
+        if not self.recipient_email and not self.recipient_phone:
+            raise ValueError("recipient_email or recipient_phone is required")
+        return self
 
 
 class DMP:
@@ -17,21 +35,23 @@ class DMP:
         support_fees: bool = False,
         send_notification: bool = True,
     ) -> dict:
-        if amount < 200 or amount > 3_000_000:
-            raise APIError("4000", "amount must be between 200 and 3,000,000")
-
-        if not recipient_email and not recipient_phone:
-            raise APIError("4000", "recipient_email or recipient_phone is required")
+        req = _DMPRequest(
+            amount=amount,
+            recipient_email=recipient_email,
+            recipient_phone=recipient_phone,
+            support_fees=support_fees,
+            send_notification=send_notification,
+        )
 
         payload: dict = {
-            "amount": amount,
-            "support_fees": 1 if support_fees else 0,
-            "send_notification": 1 if send_notification else 0,
+            "amount": req.amount,
+            "support_fees": 1 if req.support_fees else 0,
+            "send_notification": 1 if req.send_notification else 0,
         }
-        if recipient_email:
-            payload["recipient_email"] = recipient_email
-        if recipient_phone:
-            payload["recipient_phone"] = recipient_phone
+        if req.recipient_email:
+            payload["recipient_email"] = req.recipient_email
+        if req.recipient_phone:
+            payload["recipient_phone"] = req.recipient_phone
 
         return self._client.dmp_post("dmp-api", payload)
 

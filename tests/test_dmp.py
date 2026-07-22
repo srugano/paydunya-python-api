@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 
 import pytest
+from pydantic import ValidationError
 
 from paydunya.client import DMP_BASE
 from paydunya.dmp import DMP
@@ -105,18 +106,23 @@ class TestDMP:
 
     def test_amount_below_minimum(self, client_test):
         dmp = DMP(client_test)
-        with pytest.raises(APIError, match="between 200"):
+        with pytest.raises(ValidationError, match="greater than or equal to 200"):
             dmp.create(amount=50, recipient_email="a@b.com")
 
     def test_amount_above_maximum(self, client_test):
         dmp = DMP(client_test)
-        with pytest.raises(APIError, match="between 200"):
+        with pytest.raises(ValidationError, match="less than or equal to"):
             dmp.create(amount=5_000_000, recipient_email="a@b.com")
 
     def test_no_recipient(self, client_test):
         dmp = DMP(client_test)
-        with pytest.raises(APIError, match="recipient"):
+        with pytest.raises(ValidationError, match="recipient"):
             dmp.create(amount=500)
+
+    def test_invalid_email(self, client_test):
+        dmp = DMP(client_test)
+        with pytest.raises(ValidationError, match="email"):
+            dmp.create(amount=500, recipient_email="not-an-email")
 
     def test_check_status(self, client_test, mock_http):
         mock_http.add_response(
