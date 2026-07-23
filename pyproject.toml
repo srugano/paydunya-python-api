@@ -31,8 +31,8 @@ dependencies = [
 [project.urls]
 Homepage = "https://developers.paydunya.com/"
 Documentation = "https://developers.paydunya.com/doc/EN/introduction"
-Repository = "https://github.com/paydunyadev/paydunya-python-master"
-Issues = "https://github.com/paydunyadev/paydunya-python-master/issues"
+Repository = "https://github.com/srugano/paydunya-python-api"
+Issues = "https://github.com/srugano/paydunya-python-api/issues"
 
 [dependency-groups]
 dev = [

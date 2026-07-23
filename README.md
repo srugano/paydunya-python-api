@@ -1,6 +1,7 @@
 # PayDunya Python SDK
 
-[![CI](https://github.com/paydunyadev/paydunya-python-master/actions/workflows/ci.yml/badge.svg)](https://github.com/paydunyadev/paydunya-python-master/actions/workflows/ci.yml)
+[![CI](https://github.com/srugano/paydunya-python-api/actions/workflows/ci.yml/badge.svg)](https://github.com/srugano/paydunya-python-api/actions/workflows/ci.yml)
+[![Docs](https://github.com/srugano/paydunya-python-api/actions/workflows/docs.yml/badge.svg)](https://srugano.github.io/paydunya-python-api/)
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://pypi.org/project/paydunya/)
 [![PyPI](https://img.shields.io/pypi/v/paydunya.svg)](https://pypi.org/project/paydunya/)
 
@@ -120,7 +121,7 @@ if verify_ipn_hash(
 
 ## Sandbox Testing
 
-PayDunya provides fictitious customer accounts to test without real money. See the [Sandbox Testing guide in the docs](https://github.com/paydunyadev/paydunya-python-master/blob/main/docs/sandbox.md) or run the interactive example:
+PayDunya provides fictitious customer accounts to test without real money. See the [Sandbox Testing guide in the docs](https://github.com/srugano/paydunya-python-api/blob/develop/docs/sandbox.md) or run the interactive example:
 
 ```bash
 PAYDUNYA_MASTER_KEY="..." PAYDUNYA_PRIVATE_KEY="..." PAYDUNYA_TOKEN="..." \\

@@ -68,7 +68,7 @@ optional fields (customer, channels, custom_data) are correctly transmitted.
 ## Automated End-to-End Script
 
 The SDK includes an interactive sandbox E2E script at
-[`examples/sandbox_e2e.py`](https://github.com/paydunyadev/paydunya-python-master/blob/main/examples/sandbox_e2e.py).
+[`examples/sandbox_e2e.py`](https://github.com/srugano/paydunya-python-api/blob/develop/examples/sandbox_e2e.py).
 
 ### Running it
 

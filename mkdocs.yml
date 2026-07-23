@@ -1,6 +1,7 @@
 site_name: PayDunya Python SDK
 site_description: Python client for PayDunya payment services (PAR, PSR, PER, DMP)
-repo_url: https://github.com/paydunyadev/paydunya-python-master
+site_url: https://srugano.github.io/paydunya-python-api/
+repo_url: https://github.com/srugano/paydunya-python-api
 theme:
   name: material
   palette:
